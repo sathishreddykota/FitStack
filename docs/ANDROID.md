@@ -81,12 +81,22 @@ notifications — allow both. Lock the phone and walk around; the notification s
 - **Production:** Clerk's sign-in redirects must stay inside the app: build with
   `CAP_ALLOW_NAV=clerk.<your-domain>` (dev uses `*.clerk.accounts.dev` automatically).
 
-## Release build (after the site is deployed)
+## Release build
+
+Live site: **https://daystrong.vercel.app** (Vercel project `fitstack`).
+
+The upload key lives **outside the project** in `C:\Users\sathi\daystrong-release\`
+(`upload-keystore.jks` + `keystore.properties`; back that folder up, never commit it).
+`android/app/build.gradle` signs release builds when `android/keystore.properties` exists
+(it is git-ignored).
 
 ```bash
-CAP_SERVER_URL=https://<your-domain> CAP_ALLOW_NAV=clerk.<your-domain> npm run android:sync
-npm run android:open   # Build → Generate Signed App Bundle → .aab for the Play Console
+CAP_SERVER_URL=https://daystrong.vercel.app npm run android:sync
+cd android && JAVA_HOME="C:\Users\sathi\.jdks\jdk-21.0.13.0.2+1" ./gradlew.bat bundleRelease
+# → android/app/build/outputs/bundle/release/app-release.aab (upload this to the Play Console)
 ```
+
+Bump `versionCode` (and `versionName`) in `android/app/build.gradle` for every new upload.
 
 ## Play Console declarations
 

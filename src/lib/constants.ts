@@ -177,3 +177,6 @@ export const APP_NAME = "Daystrong" as const;
 export const APP_TAGLINE = "Build the body. Build the strength. Build the athlete." as const;
 export const APP_DESCRIPTION =
   "Track nutrition, strength training, conditioning, recovery and progress in one place." as const;
+
+/** Where users write for help (shown on the contact page). Override with NEXT_PUBLIC_SUPPORT_EMAIL. */
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "sathishkota854@gmail.com";

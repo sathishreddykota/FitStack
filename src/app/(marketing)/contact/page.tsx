@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SUPPORT_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -18,7 +19,7 @@ export default function ContactPage() {
           <div className="space-y-4">
             <div>
               <strong className="block text-text-primary">Email Support:</strong>
-              <a href="mailto:support@daystrong.com" className="text-brand-500 hover:underline">support@daystrong.com</a>
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-500 hover:underline">{SUPPORT_EMAIL}</a>
               <p className="text-sm mt-1">We aim to respond to all inquiries within 24-48 hours.</p>
             </div>
 

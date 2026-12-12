@@ -9,6 +9,7 @@ import { ChevronDown, Plus, Heart, Loader2, Send, Sparkles } from "lucide-react"
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { api, ApiError, errorMessage } from "@/lib/api-client";
+import { isNativeApp } from "@/lib/native-app";
 import { MealItemRow } from "./meal-item-row";
 import { FoodSearchModal } from "./food-search-modal";
 import type { MealType, ServingUnit } from "@/types/nutrition.types";
@@ -133,9 +134,10 @@ export function MealCard({
       onRefresh();
     } catch (error) {
       if (error instanceof ApiError && error.isProRequired) {
-        toast.error("AI logging is a PRO feature.", {
-          action: { label: "Upgrade", onClick: () => (window.location.href = "/settings/subscription") },
-        });
+        toast.error(
+          "AI logging is a PRO feature.",
+          isNativeApp() ? undefined : { action: { label: "Upgrade", onClick: () => (window.location.href = "/settings/subscription") } },
+        );
       } else {
         toast.error(errorMessage(error, "Could not parse that food. Please try again."));
       }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useIsNativeApp } from "@/lib/native-app";
 import { AlertCircle, Check, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { api, errorMessage } from "@/lib/api-client";
@@ -52,12 +53,13 @@ function loadCheckout(): Promise<boolean> {
 
 export function SubscriptionClient({ plan, price, payments, prefill }: Props) {
   const router = useRouter();
+  const native = useIsNativeApp();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    loadCheckout();
-  }, []);
+    if (!native) loadCheckout();
+  }, [native]);
 
   const buy = async () => {
     setIsLoading(true);
@@ -111,9 +113,11 @@ export function SubscriptionClient({ plan, price, payments, prefill }: Props) {
     <div className="mx-auto max-w-4xl animate-fade-in space-y-10 pb-12">
       <div className="space-y-3 text-center">
         <h1 className="text-4xl font-black tracking-tight text-[var(--color-text-primary)] lg:text-5xl">Daystrong PRO</h1>
-        <p className="text-lg text-[var(--color-text-secondary)]">
-          Everything premium fitness apps charge ₹500+ for, at {rupees(price.amountPaise)} a month.
-        </p>
+        {!native && (
+          <p className="text-lg text-[var(--color-text-secondary)]">
+            Everything premium fitness apps charge ₹500+ for, at {rupees(price.amountPaise)} a month.
+          </p>
+        )}
         {plan.isPro && plan.proUntil && (
           <p className="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand-500)]/10 px-4 py-1.5 text-sm font-bold text-[var(--color-brand-400)]">
             <Sparkles className="h-4 w-4" />
@@ -156,10 +160,12 @@ export function SubscriptionClient({ plan, price, payments, prefill }: Props) {
 
         <div className="relative overflow-hidden rounded-3xl border border-[var(--color-brand-500)] bg-[var(--color-surface-1)] p-8 shadow-[0_0_30px_rgba(255,107,44,0.15)]">
           <h3 className="mb-2 text-2xl font-black text-[var(--color-brand-400)]">PRO</h3>
+          {!native && (
           <p className="mb-6 flex items-end gap-2 text-[var(--color-text-primary)]">
             <span className="text-5xl font-black">{rupees(price.amountPaise)}</span>
             <span className="pb-1 font-medium text-[var(--color-text-secondary)]">/ {price.days} days</span>
           </p>
+          )}
           <ul className="mb-8 space-y-3">
             {PRO_FEATURES.map((f) => (
               <li key={f} className="flex items-center gap-3 text-[var(--color-text-primary)]">
@@ -168,6 +174,12 @@ export function SubscriptionClient({ plan, price, payments, prefill }: Props) {
               </li>
             ))}
           </ul>
+          {native ? (
+            <p className="rounded-xl border border-[var(--color-border)] py-3 text-center text-sm font-medium text-[var(--color-text-secondary)]">
+              {plan.isPro ? "Your PRO plan works in the app." : "PRO can't be bought in the Android app yet."}
+            </p>
+          ) : (
+          <>
           <button
             onClick={buy}
             disabled={isLoading}
@@ -179,6 +191,8 @@ export function SubscriptionClient({ plan, price, payments, prefill }: Props) {
           <p className="mt-3 text-center text-xs text-[var(--color-text-muted)]">
             One-time payment via UPI, cards or netbanking. No auto-renewal{paid ? " — new days are added to your current period" : ""}.
           </p>
+          </>
+          )}
         </div>
       </div>
 

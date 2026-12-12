@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { UserProfile } from "@clerk/nextjs";
 import { Bell, Settings as SettingsIcon, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { DeleteAccountCard } from "./delete-account-card";
 
 export const metadata: Metadata = {
   title: "Account Settings",
@@ -66,10 +67,14 @@ export default function SettingsPage() {
               formFieldLabel: "text-[var(--color-text-primary)]",
               formFieldInput: "bg-[var(--color-surface-2)] border-[var(--color-border)] text-[var(--color-text-primary)]",
               footerActionLink: "text-[var(--color-brand-400)] hover:text-[var(--color-brand-500)]",
+              // Our own Delete account card below also removes the app data.
+              profileSection__danger: "hidden",
             }
           }}
         />
       </div>
+
+      <DeleteAccountCard />
     </div>
   );
 }

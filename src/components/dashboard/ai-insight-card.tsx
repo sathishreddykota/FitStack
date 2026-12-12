@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { api, ApiError } from "@/lib/api-client";
+import { useIsNativeApp } from "@/lib/native-app";
 
 interface AIInsight {
   title: string;
@@ -15,6 +16,7 @@ interface AIInsight {
 export function AIInsightCard() {
   const [insight, setInsight] = useState<AIInsight | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const native = useIsNativeApp();
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export function AIInsightCard() {
               </p>
               
               {insight.isUpgradePrompt ? (
-                <Link 
+                native ? null : <Link 
                   href="/settings/subscription"
                   className="inline-flex items-center gap-2 bg-[var(--color-brand-500)] text-black font-black uppercase tracking-widest py-3 px-6 rounded-full shadow-[0_0_15px_rgba(255,107,44,0.3)] hover:bg-white transition-all"
                 >

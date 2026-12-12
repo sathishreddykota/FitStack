@@ -14,6 +14,7 @@ const isPublicRoute = createRouteMatcher([
   "/terms",
   "/refund",
   "/contact",
+  "/delete-account",
   // PWA assets
   "/manifest.webmanifest",
   "/sw.js",

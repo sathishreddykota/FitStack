@@ -46,6 +46,7 @@ export function Footer() {
             <li><Link href="/privacy" className="hover:text-text-primary transition-colors">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-text-primary transition-colors">Terms of Service</Link></li>
             <li><Link href="/refund" className="hover:text-text-primary transition-colors">Refund & Cancellation</Link></li>
+            <li><Link href="/delete-account" className="hover:text-text-primary transition-colors">Delete account</Link></li>
           </ul>
         </div>
       </div>

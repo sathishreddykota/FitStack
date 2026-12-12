@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Lock, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { entitlementOf, requireUser } from "@/server/auth";
+import { WebOnly } from "./web-only";
 
 interface PremiumGateProps {
   children: ReactNode;
@@ -21,7 +22,7 @@ interface PremiumGateProps {
 export async function PremiumGate({
   children,
   title = "Unlock with Daystrong PRO",
-  description = "Everything you need to hit your goals, for ₹199 a month.",
+  description = "Everything you need to hit your goals.",
   perks = ["AI coach that knows your data", "AI food & workout logging", "Smart training plans", "Progress & recovery analytics"],
 }: PremiumGateProps) {
   const user = await requireUser();
@@ -43,6 +44,7 @@ export async function PremiumGate({
             </li>
           ))}
         </ul>
+        <WebOnly fallback={<p className="text-sm font-medium text-[var(--color-text-muted)]">This is a PRO feature.</p>}>
         <Link
           href="/settings/subscription"
           className="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand-500)] px-8 py-4 font-black uppercase tracking-widest text-black transition-transform hover:scale-105"
@@ -50,6 +52,7 @@ export async function PremiumGate({
           <Sparkles className="h-5 w-5" />
           Get PRO · ₹199/mo
         </Link>
+        </WebOnly>
       </div>
     </div>
   );

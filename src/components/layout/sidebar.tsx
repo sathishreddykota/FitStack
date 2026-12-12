@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useUser, UserButton } from "@clerk/nextjs";
+import { useIsNativeApp } from "@/lib/native-app";
 import {
   Footprints,
   LayoutDashboard,
@@ -112,6 +113,7 @@ function NavItem({
 
 export function Sidebar({ subInfo }: { subInfo?: { isTrial: boolean; daysLeft: number; hasPaid: boolean; tier?: string } }) {
   const { user } = useUser();
+  const native = useIsNativeApp();
 
   return (
     <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-[var(--color-border-subtle)] bg-[var(--color-surface-0)] h-screen sticky top-0">
@@ -130,7 +132,7 @@ export function Sidebar({ subInfo }: { subInfo?: { isTrial: boolean; daysLeft: n
 
       {/* Main navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {subInfo && !subInfo.hasPaid && (
+        {subInfo && !subInfo.hasPaid && (subInfo.isTrial || !native) && (
           <div className="mb-4 p-3 rounded-xl bg-[var(--color-brand-500)]/10 border border-[var(--color-brand-500)]/20 animate-fade-in">
             <p className="text-xs font-bold text-[var(--color-brand-400)] mb-1">
               {subInfo.isTrial ? "PRO Trial" : "Free Plan"}
@@ -138,9 +140,11 @@ export function Sidebar({ subInfo }: { subInfo?: { isTrial: boolean; daysLeft: n
             <p className="text-xs text-[var(--color-text-secondary)] mb-2">
               {subInfo.isTrial ? `${subInfo.daysLeft} ${subInfo.daysLeft === 1 ? 'day' : 'days'} of PRO left.` : 'AI coach, plans & analytics for ₹199/mo.'}
             </p>
-            <Link href="/settings/subscription" className="block text-center w-full text-xs font-bold bg-[var(--color-brand-500)] text-[var(--color-on-brand)] py-1.5 rounded-lg hover:bg-[var(--color-brand-400)] transition-colors">
-              Get PRO
-            </Link>
+            {!native && (
+              <Link href="/settings/subscription" className="block text-center w-full text-xs font-bold bg-[var(--color-brand-500)] text-[var(--color-on-brand)] py-1.5 rounded-lg hover:bg-[var(--color-brand-400)] transition-colors">
+                Get PRO
+              </Link>
+            )}
           </div>
         )}
 
@@ -199,6 +203,7 @@ export function MobileSidebar({
   subInfo?: { isTrial: boolean; daysLeft: number; hasPaid: boolean; tier?: string };
 }) {
   const { user } = useUser();
+  const native = useIsNativeApp();
 
   return (
     <>
@@ -240,7 +245,7 @@ export function MobileSidebar({
 
         {/* Navigation */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {subInfo && !subInfo.hasPaid && (
+          {subInfo && !subInfo.hasPaid && (subInfo.isTrial || !native) && (
             <div className="mb-4 p-3 rounded-xl bg-[var(--color-brand-500)]/10 border border-[var(--color-brand-500)]/20 animate-fade-in">
               <p className="text-xs font-bold text-[var(--color-brand-400)] mb-1">
                 {subInfo.isTrial ? "PRO Trial" : "Free Plan"}
@@ -248,9 +253,11 @@ export function MobileSidebar({
               <p className="text-xs text-[var(--color-text-secondary)] mb-2">
                 {subInfo.isTrial ? `${subInfo.daysLeft} ${subInfo.daysLeft === 1 ? 'day' : 'days'} of PRO left.` : 'AI coach, plans & analytics for ₹199/mo.'}
               </p>
-              <Link href="/settings/subscription" onClick={onClose} className="block text-center w-full text-xs font-bold bg-[var(--color-brand-500)] text-[var(--color-on-brand)] py-1.5 rounded-lg hover:bg-[var(--color-brand-400)] transition-colors">
-                Get PRO
-              </Link>
+              {!native && (
+                <Link href="/settings/subscription" onClick={onClose} className="block text-center w-full text-xs font-bold bg-[var(--color-brand-500)] text-[var(--color-on-brand)] py-1.5 rounded-lg hover:bg-[var(--color-brand-400)] transition-colors">
+                  Get PRO
+                </Link>
+              )}
             </div>
           )}
 

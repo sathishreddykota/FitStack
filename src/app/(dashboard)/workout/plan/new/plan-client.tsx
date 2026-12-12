@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Sparkles, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { api, errorMessage } from "@/lib/api-client";
+import { useIsNativeApp } from "@/lib/native-app";
 import { cn } from "@/lib/utils";
 
 type Inputs = { goal: string; style: string; experience: string; daysPerWeek: number; equipment: string };
@@ -60,6 +61,7 @@ const STEPS: { key: keyof Inputs; title: string; options?: { id: string; label: 
 
 export function PlanGeneratorClient({ isPro, defaults }: { isPro: boolean; defaults: Inputs }) {
   const router = useRouter();
+  const native = useIsNativeApp();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Inputs>(defaults);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -140,7 +142,7 @@ export function PlanGeneratorClient({ isPro, defaults }: { isPro: boolean; defau
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-brand-500)] py-3 font-bold text-[var(--color-on-brand)] disabled:opacity-50"
               >
                 {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : isPro ? <Zap className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
-                {isPro ? "Start this plan" : "Get PRO to start this plan"}
+                {isPro ? "Start this plan" : native ? "PRO feature" : "Get PRO to start this plan"}
               </button>
             </div>
           </div>

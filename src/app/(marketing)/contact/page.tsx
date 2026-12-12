@@ -32,11 +32,6 @@ export default function ContactPage() {
                 India
               </p>
             </div>
-
-            <div className="pt-4">
-              <strong className="block text-text-primary">Phone:</strong>
-              <p className="text-sm mt-1">+91 [Insert Phone Number]</p>
-            </div>
           </div>
         </div>
       </div>
